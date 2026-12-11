@@ -1,15 +1,15 @@
 # backup_codes.py
 
-import random
+import secrets
 import string
 
 def generate_backup_codes(n=5, length=8):
     """
-    Generates a list of one-time backup codes.
+    Generates a list of one-time backup codes using a CSPRNG (secrets).
     """
     codes = []
     for _ in range(n):
-        code = ''.join(random.choices(string.ascii_uppercase + string.digits, k=length))
+        code = ''.join(secrets.choice(string.ascii_uppercase + string.digits) for _ in range(length))
         codes.append(code)
     return codes
 

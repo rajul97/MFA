@@ -1,7 +1,10 @@
 # config.py
 
+import os
+
 # MFA configuration settings
-SECRET_KEY = "NeuralNineMySuperSecretKey"
+# Demo secret for local testing only. Set MFA_SECRET_KEY to override.
+SECRET_KEY = os.getenv("MFA_SECRET_KEY", "NeuralNineMySuperSecretKey")
 ISSUER_NAME = "Rajulgupta App"
 USERNAME = "Rajul"
 
