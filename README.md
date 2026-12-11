@@ -1,6 +1,6 @@
 # MFA Auth System
 
-**A small, readable Python implementation of TOTP multi-factor authentication with QR enrolment, backup codes, rate limiting and audit logging.**
+A small, readable Python implementation of TOTP multi-factor authentication with QR enrolment, backup codes, rate limiting and audit logging.
 
 ![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![TOTP](https://img.shields.io/badge/RFC_6238-TOTP-2ea44f?style=flat-square)
@@ -33,7 +33,7 @@ pip install -r requirements.txt
 # Optional: use your own secret instead of the demo one
 export MFA_SECRET_KEY=$(python -c "import pyotp; print(pyotp.random_base32())")
 
-python otp_generator.py   # creates qrcode.png — scan it with your authenticator app
+python otp_generator.py   # creates qrcode.png; scan it with your authenticator app
 python main.py            # interactive menu
 ```
 
@@ -62,10 +62,10 @@ MFA/
 
 This is a learning project, so the trade-offs are written down rather than hidden:
 
-- **Secret storage.** The demo secret lives in `config.py` and can be overridden with `MFA_SECRET_KEY`. In production each user gets their own secret, stored encrypted (KMS / HSM), never in source code.
-- **Backup codes** are generated with `secrets` but kept in memory; a real system stores only their hashes and marks each one used.
-- **Rate limiting** is per process. A web service would key it by user and IP and store it in Redis.
-- **Replay.** A verified code should be remembered for its time step so it cannot be used twice.
+- Secret storage. The demo secret lives in `config.py` and can be overridden with `MFA_SECRET_KEY`. In production each user gets their own secret, stored encrypted (KMS / HSM), never in source code.
+- Backup codes are generated with `secrets` but kept in memory; a real system stores only their hashes and marks each one used.
+- Rate limiting is per process. A web service would key it by user and IP and store it in Redis.
+- Replay. A verified code should be remembered for its time step so it cannot be used twice.
 
 ## Roadmap
 
@@ -81,4 +81,4 @@ This is a learning project, so the trade-offs are written down rather than hidde
 
 ---
 
-**[Rajul Gupta](https://github.com/rajul97)** · MSc Cybersecurity, UWTSD London
+[Rajul Gupta](https://github.com/rajul97) · MSc Cybersecurity, UWTSD London
